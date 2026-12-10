@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt">
+        <head>
+                        <meta charset="utf-8" />
+                        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                        <meta name="generator" content="Pelican" />
+                        <title>O problema nunca foram os qubits, foram os erros</title>
+                        <link rel="icon" href="https://pintasart.github.io/favicon.ico" />
+                        <link rel="stylesheet" href="https://pintasart.github.io/theme/css/main.css" />
+  
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pintasart.github.io/generic/2026/12/09/o-problema-nunca-foram-os-qubits-foram-os-erros/" />
+  <meta property="og:title" content="O problema nunca foram os qubits, foram os erros" />
+    <meta property="og:description" content="A corrida quântica de 2026 não se ganhou a somar qubits. Ganhou-se, ou vai-se perdendo, a apagar erros." />
+    <meta property="og:image" content="https://pintasart.github.io/images/pintasart.png" />
+
+    <meta name="description" content="A corrida quântica de 2026 não se ganhou a somar qubits. Ganhou-se, ou vai-se perdendo, a apagar erros." />
+        </head>
+
+        <body id="index" class="home">
+                <header id="banner" class="body">
+                        <h1><a href="https://pintasart.github.io/">Pintasart</a></h1>
+                        <nav><ul>
+                                        <li><a href="/">Blog</a></li>
+                                        <li><a href="/sobremim/">Sobre mim</a></li>
+                                        <li><a href="/projetos/">Projetos</a></li>
+                                        <li><a href="/contactos/">Contactos</a></li>
+                        </ul></nav>
+                </header><!-- /#banner -->
+  <section id="content" class="body">
+    <article>
+      <header>
+        <h1 class="entry-title">
+          <a href="https://pintasart.github.io/generic/2026/12/09/o-problema-nunca-foram-os-qubits-foram-os-erros/" rel="bookmark"
+             title="Link para O problema nunca foram os qubits, foram os erros">O problema nunca foram os qubits, foram os erros</a></h1>
+      </header>
+
+      <div class="entry-content">
+        <p><em>Primeiro artigo da série "Quântica sem hype".</em></p>
+<p>Durante anos, as notícias sobre computadores quânticos tinham o formato de um anúncio de televisões: mais polegadas, mais pixéis, mais qubits. Cinquenta, cem, mil. O número subia, a manchete escrevia-se sozinha e ninguém perguntava se a imagem se via bem.</p>
+<p>Não se via e em 2026 a indústria finalmente deixou de fingir que o número de qubits era a métrica que interessava.</p>
+<h2>O qubit é um bebé com cólicas</h2>
+<p>Um qubit físico — o objeto real, seja um ião preso por lasers, um circuito supercondutor a uma fração de grau do zero absoluto ou um átomo neutro numa pinça ótica — é absurdamente sensível. Uma vibração, uma flutuação de temperatura, um campo eletromagnético vadio, e a informação que lá estava degrada-se. Um computador quântico com mil qubits que erram a cada poucas centenas de operações é, na prática, um gerador de ruído caro.</p>
+<p>A solução conhecida há décadas chama-se <strong>correção de erros quânticos</strong>: em vez de confiar num qubit, espalha-se a informação por vários qubits físicos que se vigiam uns aos outros, formando um <strong>qubit lógico</strong>. Se um falha, os outros denunciam-no e o erro corrige-se sem destruir o cálculo.</p>
+<p>O problema sempre foi o preço. Proteger um qubit lógico pode exigir dezenas, centenas ou milhares de qubits físicos. E os próprios mecanismos de proteção introduzem erros. Durante muito tempo, juntar mais qubits para corrigir erros piorava as coisas em vez de as melhorar.</p>
+<p>2026 foi o ano em que isto mudou de forma mensurável.</p>
+<h2>Três resultados que contam a história</h2>
+<p><strong>A Quantinuum e o "cinco em um milhão".</strong> A 19 de outubro, a empresa anunciou <a href="https://thequantuminsider.com/2026/10/19/quantinuum-reports-a-10x-reduction-in-logical-error-rate-on-helios/">99,9995% de fidelidade lógica</a> no Helios, o seu computador comercial de iões aprisionados com 98 qubits — o equivalente a cinco erros por cada milhão de operações. Usou um "color code" clássico da literatura e conseguiu algo mais importante do que o recorde em si: cada vez que aumentava a "distância" do código (ou seja, punha mais qubits físicos a proteger cada qubit lógico), os erros caíam <a href="https://quantumcomputingreport.com/quantinuum-demonstrates-99-9995-logical-memory-fidelity-on-helios-trapped-ion-processor/">cerca de 12 vezes</a>. É esta a curva que toda a gente quer ver: mais redundância, menos erros, de forma exponencial.</p>
+<p>Há um senão honesto. Um mês antes, a mesma Quantinuum tinha mostrado o código Helix, que usava apenas 10 qubits físicos por qubit lógico. O "color code" é mais preciso, mas mais gastador — consoante a distância do código e a fonte, fala-se em 37 ou mais qubits físicos por bloco lógico. Precisão e economia continuam a puxar em sentidos opostos.</p>
+<p><strong>A Google e os "estados mágicos".</strong> Corrigir erros não chega; também é preciso conseguir fazer <em>todas</em> as operações. Algumas delas exigem ingredientes especiais chamados estados mágicos (o nome é mesmo esse), caríssimos de fabricar. Algumas estimativas apontam para que <a href="https://blog.google/innovation-and-ai/models-and-research/quantum-computing/magic-state-cultivation-quantum-computing/">até 95% de um computador quântico</a> possa ficar ocupado só a produzi-los. Em outubro, a Google publicou na <em>Science</em> a primeira demonstração prática, no processador Willow, de uma técnica chamada "cultivo de estados mágicos": cerca de 40 vezes menos erros e uma fidelidade lógica recorde de 99,99%. A própria Google admite que falta demonstrá-lo a maior escala — e a experiência <a href="https://gcn.com/google-magic-state-quantum-error/22992/">descartava cerca de 92% das tentativas</a> para ficar com as boas. Funciona como um filtro, e um filtro deita coisas fora.</p>
+<p><strong>A descodificação em tempo real.</strong> Detetar um erro é metade do trabalho; a outra metade é perceber <em>qual</em> foi e corrigi-lo antes que o qubit se esqueça do que estava a fazer. Isso exige computação clássica muito rápida ao lado do processador quântico. A Quantinuum ligou o Helios a GPUs da NVIDIA para fazer essa descodificação em tempo real, e a <a href="https://nvidianews.nvidia.com/news/scientific-supercomputing-centers-nvqlink-grace-blackwell-quantum-processors">NVIDIA</a> fez questão de o anunciar como prova de que o futuro é híbrido. Voltaremos a isto noutro artigo, porque é aqui que está muito do dinheiro.</p>
+<h2>Porque é que isto muda a conversa</h2>
+<p>Porque troca a pergunta. Já não é "quantos qubits tens?", é "quantos qubits <em>lógicos</em> tens, com que taxa de erro, e quantos físicos gastaste para lá chegar?".</p>
+<p>Os roteiros das empresas já falam essa língua. A Quantinuum promete o sistema Sol para a <a href="https://quantumcomputingreport.com/quantinuum-reports-q3-2026-results-revenue-soars-233-to-9-1m-full-year-outlook-raised-and-back-to-back-logical-fidelity-records/amp/">segunda metade de 2027</a>, com 100 qubits lógicos, e o Apollo, tolerante a falhas, para 2029. A IBM aponta o Starling, <a href="https://www.nextplatform.com/compute/2026/11/17/ibm-links-two-nighthawk-r3-chips-to-make-a-1040-qubit-quantum-system/5310545">também para 2029</a>, com 200 qubits lógicos. O Departamento de Energia dos EUA abriu um concurso de <a href="https://www.eweek.com/news/quantinuum-helios-99-9995-logical-fidelity/">até 215 milhões de dólares</a> para máquinas com pelo menos 100 qubits lógicos.</p>
+<p>E o mercado também percebeu. A britânica Riverlane, que não constrói computadores quânticos — só a tecnologia para lhes corrigir os erros —, fechou em novembro uma ronda de 140 milhões de dólares que a <a href="https://thequantuminsider.com/2026/11/30/riverlane-raises-140-million-series-d-funding/">avalia em mais de 1,2 mil milhões</a>. Uma empresa que vale mais de mil milhões a vender borrachas para os erros dos outros diz muito sobre onde está o problema.</p>
+<h2>O asterisco obrigatório</h2>
+<p>Convém não trocar um hype por outro.</p>
+<p>Primeiro, quase todos estes números vêm das próprias empresas, em comunicados e pré-publicações. A Quantinuum, por exemplo, extrapola dos seus resultados que conseguiria 100 qubits lógicos com cerca de <a href="https://hpcwire.com/2026/10/19/quantinuum-says-helios-results-strengthen-its-path-to-apollo">30 mil qubits físicos</a>, contra cerca de 900 mil numa arquitetura supercondutora que ela própria analisou. Pode ser verdade. Também é exatamente o tipo de comparação que uma empresa faz quando quer convencer investidores de que escolheu o cavalo certo.</p>
+<p>Segundo, memória lógica não é computação lógica. Guardar informação sem erros é mais fácil do que fazer contas longas com ela. Os recordes de 2026 são sobretudo de memória e de operações curtas.</p>
+<p>Terceiro, ninguém demonstrou ainda nada disto à escala necessária para quebrar cifras, desenhar fármacos ou simular materiais melhor do que um supercomputador clássico. Os prazos de 2029 são promessas, não entregas.</p>
+<h2>Conclusão</h2>
+<p>O progresso real em computação quântica em 2026 não foi o de ter mais qubits. Foi o de começar a conseguir que mais qubits significassem <em>menos</em> erros, e não mais. Parece um detalhe técnico. É, na verdade, a diferença entre um laboratório e uma indústria.</p>
+<p>Resolveu-se uma parte do problema e descobriram-se três novos — quanto custa cada qubit lógico, quão rápido se descodifica, quanto tempo aguenta uma conta longa. Progredir é isto.</p>
+<p><em>No próximo artigo: se toda a gente concorda que os erros são o problema, porque é que ninguém concorda sobre que tipo de qubit usar?</em></p>
+<footer class="post-info">
+        <abbr class="published" title="2026-12-09T23:00:00+00:00">
+                Publicado: 09 December 2026
+        </abbr>
+
+        <!--                 <address class="vcard author">
+                        Por:                                 <a class="url fn" href="https://pintasart.github.io/author/pintasart.html">Pintasart</a>
+                </address>
+        -->
+        <!-- <p>Em: <a href="https://pintasart.github.io/generic/">Generic</a>.</p>  -->
+<p>tags: <a href="https://pintasart.github.io/tag/computacao-quantica/">Computação quântica</a> </p>        
+</footer><!-- /.post-info -->      </div><!-- /.entry-content -->
+
+    </article>
+  </section>
+
+        </body>
+</html>
