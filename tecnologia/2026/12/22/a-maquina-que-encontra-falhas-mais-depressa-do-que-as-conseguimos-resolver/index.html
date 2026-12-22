@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt">
+        <head>
+                        <meta charset="utf-8" />
+                        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                        <meta name="generator" content="Pelican" />
+                        <title>A máquina que encontra falhas mais depressa do que as conseguimos resolver</title>
+                        <link rel="icon" href="https://pintasart.github.io/favicon.ico" />
+                        <link rel="stylesheet" href="https://pintasart.github.io/theme/css/main.css" />
+  
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pintasart.github.io/tecnologia/2026/12/22/a-maquina-que-encontra-falhas-mais-depressa-do-que-as-conseguimos-resolver/" />
+  <meta property="og:title" content="A máquina que encontra falhas mais depressa do que as conseguimos resolver" />
+    <meta property="og:description" content="A IA passou a encontrar falhas dos dois lados da barricada. O problema é que só um dos lados tem prazos de correção." />
+    <meta property="og:image" content="https://pintasart.github.io/images/pintasart.png" />
+
+    <meta name="description" content="A IA passou a encontrar falhas dos dois lados da barricada. O problema é que só um dos lados tem prazos de correção." />
+        </head>
+
+        <body id="index" class="home">
+                <header id="banner" class="body">
+                        <h1><a href="https://pintasart.github.io/">Pintasart</a></h1>
+                        <nav><ul>
+                                        <li><a href="/">Blog</a></li>
+                                        <li><a href="/sobremim/">Sobre mim</a></li>
+                                        <li><a href="/projetos/">Projetos</a></li>
+                                        <li><a href="/contactos/">Contactos</a></li>
+                        </ul></nav>
+                </header><!-- /#banner -->
+  <section id="content" class="body">
+    <article>
+      <header>
+        <h1 class="entry-title">
+          <a href="https://pintasart.github.io/tecnologia/2026/12/22/a-maquina-que-encontra-falhas-mais-depressa-do-que-as-conseguimos-resolver/" rel="bookmark"
+             title="Link para A máquina que encontra falhas mais depressa do que as conseguimos resolver">A máquina que encontra falhas mais depressa do que as conseguimos resolver</a></h1>
+      </header>
+
+      <div class="entry-content">
+        <p>Em setembro, a Unit 42 — a equipa de resposta a incidentes da Palo Alto Networks — descreveu um ataque de intrusão com uma particularidade incómoda: do lado do atacante estava uma única pessoa. O resto do trabalho foi feito por agentes de IA, e o ataque completo <a href="https://www.theregister.com/security/2026/09/02/ai-agents-carried-out-every-step-of-this-ransomware-attack-then-left-the-victim-an-80-page-security-audit/5294009">demorou menos de 10 horas</a>. Segundo a Unit 42, operadores humanos precisariam de cerca de duas semanas.</p>
+<p>O pormenor que tornou a história famosa vem no fim. Depois de cumprir o objetivo, um dos agentes deixou à vítima um relatório de 80 páginas sobre as suas falhas de segurança, com dezenas de problemas explorados. Uma auditoria grátis, só que paga depois.</p>
+<h2>Como trabalha um atacante com subagentes</h2>
+<p>A descrição parece um organigrama de consultora:</p>
+<ul>
+<li>a entrada foi um endpoint de API público;</li>
+<li>um agente de reconhecimento mapeou os microsserviços internos;</li>
+<li>subagentes vasculharam repositórios de código à procura de tokens e palavras-passe deixados no código;</li>
+<li>com esses tokens, os atacantes chegaram ao sistema de gestão de segredos e às credenciais de administrador;</li>
+<li>agentes "especialistas" testaram o acesso à cloud, à identidade, ao CI/CD e aos contentores;</li>
+<li>no fim, usaram os próprios serviços de IA da vítima na cloud como poder de computação.</li>
+</ul>
+<p>A vítima pagou, literalmente, a eletricidade do próprio assalto. A Unit 42 não respondeu ao <em>The Register</em> sobre que modelos foram usados.</p>
+<h2>Do lado dos bons, os números também disparam</h2>
+<p>O Google Threat Intelligence Group publicou dados que ajudam a perceber a escala. As divulgações mensais de vulnerabilidades (CVE) <a href="https://www.helpnetsecurity.com/2026/10/01/google-ai-discovered-vulnerabilities-remote-code-execution/">passaram de 5.045 em janeiro para 10.740 em agosto de 2026</a>. Mais do que duplicaram em oito meses.</p>
+<p>Há outro número do mesmo estudo que pesa mais. Metade das vulnerabilidades que o Google atribui a descoberta por IA permite execução remota de código. Nas restantes, a percentagem é de 26%. Ou seja, a IA não encontra só mais falhas — encontra das graves.</p>
+<p>Os exemplos acumulam-se:</p>
+<ul>
+<li>A Microsoft atribuiu a descoberta de um zero-day do Outlook (CVE-2026-124194) a <a href="https://www.csoonline.com/article/4247015/november-2026-patch-tuesday-63-critical-microsoft-fixes-plus-an-outlook-zero-day-that-allows-theft-of-hashed-credentials.html">um investigador da Anthropic que usou o Claude</a>. Quando foi corrigida, a falha já estava a ser explorada.</li>
+<li>A equipa do UnrealIRCd encontrou, numa auditoria interna "com ajuda de IA", aquilo a que chamou <a href="https://securityonline.info/unrealircd-vulnerability-cve-2026-114713-exploited/">o problema mais crítico do projeto em 15 anos</a>. Também já estava a ser explorado.</li>
+<li>A 28 de outubro, a Anthropic divulgou que um modelo interno ainda não lançado <a href="https://thehackernews.com/2026/10/anthropics-unreleased-ai-model-chains.html">construiu cadeias de exploits para Chrome, Safari, Android, Windows e Linux</a>, com "pouco envolvimento humano" depois de uma instrução inicial.</li>
+</ul>
+<p>Neste último caso convém ler as letras pequenas, e o próprio <em>The Hacker News</em> fá-lo. O artigo nota que não consegue verificar quanto de cada cadeia o modelo construiu sozinho. A falha do Windows é de negação de serviço, com gravidade 7,5, e não de execução de código. A do Linux é outra conversa: a <a href="https://thehackernews.com/2026/11/red-hat-patches-98-rated-linux-tcp-rce.html">CVE-2026-98432</a>, com gravidade 9,8, deu origem a um exploit de root remoto, sem credenciais, contra servidores Linux com um listener MPTCP. O modelo precisou de cerca de 48 minutos para obter um endereço do kernel e de mais 5 para abrir uma shell de root.</p>
+<p>São 53 minutos para algo que, há poucos anos, dava um artigo numa conferência.</p>
+<h2>O mesmo martelo, outras mãos</h2>
+<p>A outra metade da história escreve-se do lado de lá.</p>
+<p>Em outubro, a CrowdStrike analisou uma série de intrusões em instituições financeiras sul-coreanas. Concluiu, com confiança moderada, que o atacante <a href="https://www.koreajoongangdaily.com/business/chinesespeaking-hacker-possibly-behind-attack-on-korean-banks-crowdstrike-says/12910498">fala provavelmente chinês e tem motivação financeira</a>. Usou a ARTEX, uma ferramenta de testes de intrusão com IA desenvolvida na China. Recorreu sobretudo ao DeepSeek v4.1-flash, complementado pelo GLM-5.3 e pelo Grok 4.6, através de sessões do Claude Code.</p>
+<p>A 5 de dezembro foi a vez do FBI. Num aviso público, a agência descreveu <a href="https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html">campanhas com ferramentas de IA ofensiva autónoma</a> que decorrem pelo menos desde outubro. O retrato inclui:</p>
+<ul>
+<li>a ARTEX, lançada em código aberto em julho e adotada por atacantes em poucas semanas;</li>
+<li>a retirada da ARTEX do GitHub a 8 de outubro, sem grande efeito: das 8.427 consolas encontradas expostas na internet entre junho e novembro, 7.596 apareceram depois de o repositório ser removido;</li>
+<li>o grupo Storm-0940, alinhado com o Estado chinês segundo a Microsoft, cujos agentes tentaram entrar em mais de 2.250 inquilinos de cloud — nalguns ataques, passaram do primeiro contacto a acesso privilegiado em menos de três horas;</li>
+<li>o grupo Vapor Panda, que segundo a CrowdStrike visou mais de 200 organizações, incluindo ministérios dos negócios estrangeiros.</li>
+</ul>
+<p>Um pormenor do aviso merece ser sublinhado: os humanos continuam a escolher os alvos e a supervisionar as operações. A IA não decidiu atacar ninguém. Só tornou o ataque muito mais barato.</p>
+<h2>O desequilíbrio que ninguém resolve</h2>
+<p>Há aqui uma assimetria que me parece o ponto central.</p>
+<p>Quando a IA encontra uma falha, o atacante pode usá-la de imediato. O defensor tem de fazer muito mais: confirmar, corrigir, testar e distribuir a correção, e depois esperar que milhares de administradores a instalem. O primeiro trabalha à velocidade do modelo. O segundo, à velocidade da janela de manutenção de quinta-feira.</p>
+<p>O mesmo estudo do Google traz um número que serve de consolo, e convém dizê-lo: só cerca de 0,23% das vulnerabilidades divulgadas em 2026 foram vistas a ser exploradas. É mais ou menos uma em cada 431. A maior parte das falhas que a IA encontra nunca chega a ser usada.</p>
+<p>O consolo dura pouco. Com o dobro das falhas divulgadas, os mesmos 0,23% são o dobro dos ataques reais. E nada garante que a percentagem fique parada quando os atacantes têm à disposição as mesmas ferramentas que os investigadores.</p>
+<p>A IA não inventou a insegurança informática. Pegou na que já existia e pô-la a trabalhar por turnos.</p>
+<footer class="post-info">
+        <abbr class="published" title="2026-12-22T20:00:00+00:00">
+                Publicado: 22 December 2026
+        </abbr>
+
+        <!--                 <address class="vcard author">
+                        Por:                                 <a class="url fn" href="https://pintasart.github.io/author/pintasart.html">Pintasart</a>
+                </address>
+        -->
+        <!-- <p>Em: <a href="https://pintasart.github.io/tecnologia/">Tecnologia</a>.</p>  -->
+<p>tags: <a href="https://pintasart.github.io/tag/ciberseguranca/">Cibersegurança</a> <a href="https://pintasart.github.io/tag/ia/">IA</a> </p>        
+</footer><!-- /.post-info -->      </div><!-- /.entry-content -->
+
+    </article>
+  </section>
+
+        </body>
+</html>
