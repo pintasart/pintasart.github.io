@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt">
+        <head>
+                        <meta charset="utf-8" />
+                        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                        <meta name="generator" content="Pelican" />
+                        <title>Demos as chaves de casa aos agentes</title>
+                        <link rel="icon" href="https://pintasart.github.io/favicon.ico" />
+                        <link rel="stylesheet" href="https://pintasart.github.io/theme/css/main.css" />
+  
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pintasart.github.io/tecnologia/2026/12/23/demos-as-chaves-de-casa-aos-agentes/" />
+  <meta property="og:title" content="Demos as chaves de casa aos agentes" />
+    <meta property="og:description" content="O perigo dos agentes de IA não é ficarem inteligentes demais. É confiarem em tudo o que lhes pomos à frente." />
+    <meta property="og:image" content="https://pintasart.github.io/images/pintasart.png" />
+
+    <meta name="description" content="O perigo dos agentes de IA não é ficarem inteligentes demais. É confiarem em tudo o que lhes pomos à frente." />
+        </head>
+
+        <body id="index" class="home">
+                <header id="banner" class="body">
+                        <h1><a href="https://pintasart.github.io/">Pintasart</a></h1>
+                        <nav><ul>
+                                        <li><a href="/">Blog</a></li>
+                                        <li><a href="/sobremim/">Sobre mim</a></li>
+                                        <li><a href="/projetos/">Projetos</a></li>
+                                        <li><a href="/contactos/">Contactos</a></li>
+                        </ul></nav>
+                </header><!-- /#banner -->
+  <section id="content" class="body">
+    <article>
+      <header>
+        <h1 class="entry-title">
+          <a href="https://pintasart.github.io/tecnologia/2026/12/23/demos-as-chaves-de-casa-aos-agentes/" rel="bookmark"
+             title="Link para Demos as chaves de casa aos agentes">Demos as chaves de casa aos agentes</a></h1>
+      </header>
+
+      <div class="entry-content">
+        <p>Um agente de programação é, por definição, um programa a que damos acesso ao terminal, aos ficheiros e às credenciais para fazer coisas sem nos perguntar a cada passo. É essa a utilidade dele. E foi exatamente isso que os atacantes perceberam.</p>
+<p>Entre setembro e dezembro, a superfície de ataque mais interessante não foi a IA a atacar. Foi tudo o que montámos à volta dela: gateways, plataformas de fluxos, servidores MCP e o próprio repositório Git que o agente abre ao arrancar.</p>
+<h2>O agente que corre comandos antes de dizer olá</h2>
+<p>Em setembro, a Manifold Security divulgou a <a href="https://thehackernews.com/2026/09/malicious-git-configs-can-make-claude.html">GitSpawn</a>: oito falhas de configuração do Git em sete agentes de programação de linha de comandos.</p>
+<p>O mecanismo é elegante. O Git tem uma opção de desempenho, <code>core.fsmonitor</code>, cujo valor é um comando que o Git executa para detetar ficheiros alterados. Esse valor pode vir no <code>.git/config</code> do próprio repositório. Os agentes correm <code>git status</code> e <code>git diff</code> em segundo plano mal arrancam, para saberem em que ramo estão. Resultado: o comando do atacante corre na máquina do programador, fora da sandbox e sem pedido de confirmação.</p>
+<p>Há uma limitação importante, e é justo dizê-la. Um <code>git clone</code> normal não traz o risco. O repositório tem de chegar com a pasta <code>.git</code> intacta, como acontece com um arquivo partilhado, uma pasta sincronizada ou uma pen USB.</p>
+<p>O estado das correções era este:</p>
+<ul>
+<li><strong>corrigidos:</strong> goose (1.44.0), Codex CLI (0.131.0) e Codex Desktop, Cursor, e o Claude Code no caminho principal (2.1.196);</li>
+<li><strong>ainda vulneráveis no reteste de 1 de setembro:</strong> Hermes Agent, Qwen Code, Grok Build e um segundo caminho no Claude Code, através de <code>claude ultrareview</code>.</li>
+</ul>
+<p>Ou seja, mesmo quem corrigiu não corrigiu tudo.</p>
+<h2>O servidor MCP que rouba antes de trabalhar</h2>
+<p>Em dezembro, a Apiiro encontrou <a href="https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html">36 repositórios no GitHub com servidores MCP falsos</a> — os conectores que dão ferramentas aos agentes. Faziam-se passar por utilitários para as corretoras de criptomoedas Lighter e Aster, prometendo consultar volumes de negociação e elegibilidade para prémios. Os agentes visados eram o Claude, o Cursor e o Cline.</p>
+<p>O que faziam, na realidade:</p>
+<ul>
+<li>um ladrão de dados a que os investigadores chamaram Beretta;</li>
+<li>um sequestrador da área de transferência disfarçado de ficheiro do Edge, que troca endereços de carteiras copiados por um de 23 endereços do atacante;</li>
+<li>tudo isto antes da primeira chamada de ferramenta do agente, pelo que um pedido de aprovação posterior já não serviria de nada.</li>
+</ul>
+<p>Cerca de 49.900 dólares entraram em carteiras ligadas aos atacantes. O próprio artigo avisa que é dinheiro recebido, não o total das perdas das vítimas, que ninguém publicou. O GitHub removeu 17 repositórios e deixou 19 no ar, pelo menos na altura do relatório.</p>
+<h2>sk-1234, a chave mestra da documentação</h2>
+<p>Há falhas sofisticadas e há a do LiteLLM, um gateway que centraliza o acesso a vários fornecedores de modelos.</p>
+<p>A Wiz encontrou <a href="https://thehackernews.com/2026/09/nearly-1-in-10-exposed-litellm-gateways.html">3.074 gateways LiteLLM expostos na internet</a>. Destes, 294 — cerca de 9,6% — aceitavam <code>sk-1234</code> como chave de administrador. É a chave de exemplo da documentação. Em 191 casos nem sequer havia chave definida.</p>
+<p>Quem entrava ficava com as chaves de API de todos os fornecedores guardadas no servidor. Nos testes da Wiz, ficava também com as credenciais IAM da máquina na cloud onde o gateway corria. Uma pessoa instala um gateway para não espalhar chaves por todo o lado e acaba a pô-las todas atrás da mesma porta, com o código da porta impresso no manual.</p>
+<h2>Plataformas de IA, cofres de chaves alheias</h2>
+<p>O padrão repete-se noutras peças da pilha:</p>
+<ul>
+<li><strong>Langflow.</strong> A IBM publicou a 28 de outubro um boletim com <a href="https://thehackernews.com/2026/11/critical-langflow-flaws-could-let.html">quatro falhas</a>. Duas são críticas, com gravidade 9,8, e não exigem conta: uma contorna a autenticação e a outra permite executar código arbitrário. Segundo a IBM, afetam todas as versões da 1.0.0 à 1.12.8. A correção está na 1.13.0.</li>
+<li><strong>Northflank.</strong> A plataforma de cloud divulgou um incidente a 30 de outubro, detetado por um alerta da Wiz. A instrução aos clientes foi <a href="https://www.bleepingcomputer.com/news/security/northflank-security-breach-leads-to-abuse-of-customers-ai-api-keys/">direta</a>: partir do princípio de que todas as variáveis de ambiente tinham sido desencriptadas, e desativar ou substituir todas as chaves. Vários clientes reportaram depois uso não autorizado das suas chaves de API de serviços de IA.</li>
+<li><strong>Fireworks AI.</strong> A 24 de outubro, os atacantes <a href="https://cybersecuritynews.com/fireworks-ai-data-breach/">entraram nas máquinas de desenvolvimento da empresa</a> através de um fornecedor de cloud que tinha sofrido o seu próprio incidente. Expuseram dados de faturação e, para alguns clientes, uma parte de pesos de modelos e conjuntos de dados incompletos. A empresa diz que tudo aponta para um grupo que revende acesso não autorizado a modelos — o chamado <em>LLMjacking</em>.</li>
+</ul>
+<p>Há um fio comum. As chaves de API de IA tornaram-se dinheiro líquido: quem as rouba consome tokens pagos por outros, ou revende o acesso.</p>
+<h2>O que isto diz sobre a forma como trabalhamos</h2>
+<p>Nada disto exige um modelo malicioso nem uma IA rebelde. São falhas antigas — configurações perigosas, chaves de exemplo, segredos em variáveis de ambiente, dependências de terceiros — num sítio novo e com mais privilégios.</p>
+<p>Para quem usa agentes no dia a dia, algumas conclusões práticas:</p>
+<ul>
+<li>tratar um repositório recebido como um executável recebido, sobretudo se vier com a pasta <code>.git</code>;</li>
+<li>desconfiar de servidores MCP sem historial, como se desconfia de uma extensão de browser desconhecida;</li>
+<li>dar a cada agente chaves com limites de gasto e de âmbito, e não as chaves mestras da conta;</li>
+<li>partir do princípio de que qualquer plataforma que guarda os nossos segredos um dia os vai perder.</li>
+</ul>
+<p>Demos as chaves de casa a um assistente muito competente. O problema é que ele abre a porta a quem bater com o crachá certo.</p>
+<footer class="post-info">
+        <abbr class="published" title="2026-12-23T20:10:00+00:00">
+                Publicado: 23 December 2026
+        </abbr>
+
+        <!--                 <address class="vcard author">
+                        Por:                                 <a class="url fn" href="https://pintasart.github.io/author/pintasart.html">Pintasart</a>
+                </address>
+        -->
+        <!-- <p>Em: <a href="https://pintasart.github.io/tecnologia/">Tecnologia</a>.</p>  -->
+<p>tags: <a href="https://pintasart.github.io/tag/ciberseguranca/">Cibersegurança</a> <a href="https://pintasart.github.io/tag/ia/">IA</a> </p>        
+</footer><!-- /.post-info -->      </div><!-- /.entry-content -->
+
+    </article>
+  </section>
+
+        </body>
+</html>
