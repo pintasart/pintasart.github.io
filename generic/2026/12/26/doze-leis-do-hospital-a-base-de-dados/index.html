@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt">
+        <head>
+                        <meta charset="utf-8" />
+                        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                        <meta name="generator" content="Pelican" />
+                        <title>Doze leis, do hospital à base de dados</title>
+                        <link rel="icon" href="https://pintasart.github.io/favicon.ico" />
+                        <link rel="stylesheet" href="https://pintasart.github.io/theme/css/main.css" />
+  
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pintasart.github.io/generic/2026/12/26/doze-leis-do-hospital-a-base-de-dados/" />
+  <meta property="og:title" content="Doze leis, do hospital à base de dados" />
+    <meta property="og:description" content="Juntei centenas de regras de funcionamento coletivo e sobraram doze. Aparecem em todo o lado, das urgências ao funcionamento de uma base de dados, porque os problemas são sempre os mesmos." />
+    <meta property="og:image" content="https://pintasart.github.io/images/pintasart.png" />
+
+    <meta name="description" content="Juntei centenas de regras de funcionamento coletivo e sobraram doze. Aparecem em todo o lado, das urgências ao funcionamento de uma base de dados,..." />
+        </head>
+
+        <body id="index" class="home">
+                <header id="banner" class="body">
+                        <h1><a href="https://pintasart.github.io/">Pintasart</a></h1>
+                        <nav><ul>
+                                        <li><a href="/">Blog</a></li>
+                                        <li><a href="/sobremim/">Sobre mim</a></li>
+                                        <li><a href="/projetos/">Projetos</a></li>
+                                        <li><a href="/contactos/">Contactos</a></li>
+                        </ul></nav>
+                </header><!-- /#banner -->
+  <section id="content" class="body">
+    <article>
+      <header>
+        <h1 class="entry-title">
+          <a href="https://pintasart.github.io/generic/2026/12/26/doze-leis-do-hospital-a-base-de-dados/" rel="bookmark"
+             title="Link para Doze leis, do hospital à base de dados">Doze leis, do hospital à base de dados</a></h1>
+      </header>
+
+      <div class="entry-content">
+        <p>Ponham-se dez pessoas a partilhar uma cozinha, uma impressora e uma pasta de rede. Ao fim de uma semana, alguém escreve um papel a dizer "quem acaba o café faz mais". Ao fim de um mês, há um regulamento.</p>
+<p>Ninguém leu um manual de gestão para chegar ali. Chegou-se por tentativa e erro, como se chega sempre.</p>
+<p>Durante umas semanas, fiz algo um pouco obsessivo: juntar regras de funcionamento coletivo vindas de todo o lado. Código da Estrada, procedimento administrativo, código do trabalho, triagem hospitalar, aviação, armazéns, fábricas, condomínios, bases de dados. Comecei com algumas dezenas, acabei com centenas. </p>
+<p>E depois reparei em algo irritante: quase todas diziam o mesmo, com outras palavras.</p>
+<h2>O mesmo problema, com roupas diferentes</h2>
+<p>A regra das urgências que manda tratar primeiro o mais grave e não o primeiro a chegar (a triagem de Manchester, com as suas pulseiras de cores) é parente direta da regra que manda corrigir primeiro a vulnerabilidade que está a ser explorada, e não a mais antiga da lista.</p>
+<p>A regra que manda circular pela direita é a mesma que, numa base de dados, manda todas as transações bloquearem os recursos pela mesma ordem, para não ficarem eternamente à espera umas das outras.</p>
+<p>A regra que diz que uma reunião sem ata nunca existiu é a mesma que faz o PostgreSQL escrever cada alteração num diário antes de mexer nos dados.</p>
+<p>Não é cópia, é convergência. Quando grupos de pessoas (ou de máquinas) partilham recursos, tempo e informação, os problemas são sempre os mesmos: quem passa primeiro, quem decide, o que acontece quando alguém falha, como se sabe o que aconteceu. E as soluções, testadas durante décadas por gente que nunca se conheceu, acabam parecidas.</p>
+<h2>As doze leis</h2>
+<p>Arrumadas as centenas de regras, sobram doze princípios. Chamar-lhes "leis" é exagero, mas um exagero útil:</p>
+<ol>
+<li><strong>Ordem.</strong> Cada coisa, pessoa e fluxo tem lugar, sentido e sequência conhecidos.</li>
+<li><strong>Clareza.</strong> O que se comunica ou decide só admite uma leitura.</li>
+<li><strong>Responsabilidade.</strong> Cada tarefa tem um dono, com a autoridade que lhe corresponde.</li>
+<li><strong>Prioridade.</strong> Quando nem tudo cabe, há um critério combinado antes sobre o que vem primeiro.</li>
+<li><strong>Proporcionalidade.</strong> Esforço, controlo e castigo à medida do que está em jogo.</li>
+<li><strong>Simplicidade.</strong> O meio mais simples que resolve o problema.</li>
+<li><strong>Rastreabilidade.</strong> O que aconteceu, quem fez e porquê pode ser reconstituído.</li>
+<li><strong>Continuidade.</strong> O sistema continua a funcionar quando algo ou alguém falha.</li>
+<li><strong>Segurança.</strong> As pessoas e o essencial vêm antes de tudo.</li>
+<li><strong>Cooperação.</strong> Trabalhar com os outros, não apenas ao lado deles.</li>
+<li><strong>Eficiência.</strong> O resultado com o mínimo de tempo, esforço e recursos.</li>
+<li><strong>Melhoria contínua.</strong> O sistema aprende com cada erro, aos poucos.</li>
+</ol>
+<p>Lidas assim, parecem óbvias e são. O problema nunca foi conhecê-las, é cumpri-las.</p>
+<h2>Porquê agora</h2>
+<p>Há uma razão para isto deixar de ser conversa de manual de gestão.</p>
+<p>Estamos a pôr sistemas de inteligência artificial a trabalhar ao lado de pessoas: a escrever respostas, a abrir pedidos, a mexer em ficheiros, a tomar pequenas decisões. Agentes, como agora se diz. E um agente que partilha recursos com outros agentes e com humanos tem exatamente os mesmos problemas que dez pessoas numa cozinha.</p>
+<p>Quem passa primeiro? Quem responde quando corre mal? Como se sabe o que ele fez? O que acontece quando dois agentes ficam à espera um do outro?</p>
+<p>As respostas que levámos séculos a construir para pessoas servem quase todas. Só que agora têm de ser escritas, porque uma máquina não percebe indiretas nem "o costume da casa".</p>
+<h2>O que vem a seguir</h2>
+<p>Esta série tem um artigo por cada lei. Todos seguem o mesmo caminho: uma situação do dia a dia, a lei numa frase, a mesma lei em sítios que não têm nada em comum (um hospital, um armazém, uma família, um balcão de atendimento) e, no fim, a secção "E na máquina", onde a lei aparece numa rede, num sistema de IA ou numa base de dados.</p>
+<p>E cada artigo acaba onde a lei falha. Porque todas falham, e todas colidem umas com as outras. A segurança contra a eficiência. A ordem contra a prioridade. A simplicidade contra a rastreabilidade.</p>
+<p>Saber quando uma regra deixa de servir é, provavelmente, a décima terceira lei. Mas essa não cabe numa lista.</p>
+<p><em>Série «As 12 Leis», artigo de entrada.</em></p>
+<footer class="post-info">
+        <abbr class="published" title="2026-12-26T18:00:00+00:00">
+                Publicado: 26 December 2026
+        </abbr>
+
+        <!--                 <address class="vcard author">
+                        Por:                                 <a class="url fn" href="https://pintasart.github.io/author/pintasart.html">Pintasart</a>
+                </address>
+        -->
+        <!-- <p>Em: <a href="https://pintasart.github.io/generic/">Generic</a>.</p>  -->
+<p>tags: <a href="https://pintasart.github.io/tag/tecnologia/">Tecnologia</a> <a href="https://pintasart.github.io/tag/sociedade/">Sociedade</a> </p>        
+</footer><!-- /.post-info -->      </div><!-- /.entry-content -->
+
+    </article>
+  </section>
+
+        </body>
+</html>
