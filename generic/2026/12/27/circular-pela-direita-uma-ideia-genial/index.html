@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt">
+        <head>
+                        <meta charset="utf-8" />
+                        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                        <meta name="generator" content="Pelican" />
+                        <title>Circular pela direita, uma ideia genial</title>
+                        <link rel="icon" href="https://pintasart.github.io/favicon.ico" />
+                        <link rel="stylesheet" href="https://pintasart.github.io/theme/css/main.css" />
+  
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pintasart.github.io/generic/2026/12/27/circular-pela-direita-uma-ideia-genial/" />
+  <meta property="og:title" content="Circular pela direita, uma ideia genial" />
+    <meta property="og:description" content="As melhores regras são as que nos poupam discussões. Ninguém negoceia de que lado um veículo circula ou se passa num corredor e é por isso que a vida se torna mais fluída." />
+    <meta property="og:image" content="https://pintasart.github.io/images/pintasart.png" />
+
+    <meta name="description" content="As melhores regras são as que nos poupam discussões. Ninguém negoceia de que lado um veículo circula ou se passa num corredor e é por isso que a..." />
+        </head>
+
+        <body id="index" class="home">
+                <header id="banner" class="body">
+                        <h1><a href="https://pintasart.github.io/">Pintasart</a></h1>
+                        <nav><ul>
+                                        <li><a href="/">Blog</a></li>
+                                        <li><a href="/sobremim/">Sobre mim</a></li>
+                                        <li><a href="/projetos/">Projetos</a></li>
+                                        <li><a href="/contactos/">Contactos</a></li>
+                        </ul></nav>
+                </header><!-- /#banner -->
+  <section id="content" class="body">
+    <article>
+      <header>
+        <h1 class="entry-title">
+          <a href="https://pintasart.github.io/generic/2026/12/27/circular-pela-direita-uma-ideia-genial/" rel="bookmark"
+             title="Link para Circular pela direita, uma ideia genial">Circular pela direita, uma ideia genial</a></h1>
+      </header>
+
+      <div class="entry-content">
+        <p>Num corredor estreito, duas pessoas vêm uma em direção à outra. Ambas desviam para o mesmo lado. Ambas corrigem para o outro. Repetem. Sorriem, envergonhadas, e alguém acaba por parar e ceder. </p>
+<p>Aquela dança dura três segundos e é a prova de que a ordem não é um capricho burocrático. É uma poupança.</p>
+<h2>A lei</h2>
+<p><strong>Ordem: cada coisa, pessoa e fluxo tem lugar, sentido e sequência conhecidos antes de ser preciso.</strong></p>
+<p>A palavra importante é "antes". Uma regra de ordem não serve para resolver um conflito; serve para que ele nunca chegue a acontecer. O melhor elogio que se pode fazer a uma convenção é que ninguém se lembra dela.</p>
+<h2>Onde aparece</h2>
+<p>O exemplo mais antigo é o mais óbvio. O Código da Estrada manda que a posição de marcha se faça pelo lado direito (artigo 13.º) e que, nos cruzamentos e entroncamentos sem sinalização, se ceda passagem a quem se apresenta pela direita (artigo 30.º). Não é por a direita ser moralmente superior, é porque alguém tinha de ganhar, e combinar isso antes do cruzamento sai muito mais barato do que discutir no meio dele.</p>
+<p>O resto do mundo copia a ideia sem dar por isso:</p>
+<ul>
+<li><strong>No metro</strong>, quem sai passa antes de quem entra. Sem esta ordem, a porta entope e ninguém se mexe.</li>
+<li><strong>Nas escadas rolantes</strong>, parado à direita, a andar à esquerda. Duas velocidades no mesmo canal, sem atropelos.</li>
+<li><strong>Num armazém</strong>, a mercadoria que entra primeiro sai primeiro; a que expira primeiro sai antes de todas.</li>
+<li><strong>Numa cozinha de família</strong>, cada objecto tem a sua gaveta. A tesoura que "anda por aí" é uma tesoura perdida.</li>
+</ul>
+<p>Em todos estes casos, a ordem elimina uma micro-negociação. E micro-negociações, multiplicadas por centenas de pessoas e milhares de vezes por dia, são um custo enorme que ninguém contabiliza.</p>
+<h2>E na máquina</h2>
+<p>Nas redes e nos sistemas, a ordem não é conveniência: é o próprio funcionamento.</p>
+<p>Numa firewall típica, as regras são avaliadas de cima para baixo e quem decide é a primeira que se aplica. Uma regra de "permitir tudo" colocada no sítio errado anula todas as proibições que vêm depois dela. A mesma lista, por outra ordem, é outra política de segurança.</p>
+<p>Numa base de dados, a falta de ordem tem um nome técnico e um efeito dramático: o deadlock. Duas transações querem as mesmas duas linhas. Uma bloqueia a primeira e espera pela segunda; a outra bloqueia a segunda e espera pela primeira. Ficariam assim para sempre, se o PostgreSQL não tivesse um detetor que, ao fim de um segundo de espera (o valor por omissão do parâmetro <code>deadlock_timeout</code>), procura o ciclo e cancela uma delas.</p>
+<p>E qual é a solução clássica para evitar deadlocks? Todas as transações bloquearem os recursos pela mesma ordem. Ou seja: circular pela direita.</p>
+<p>Há ainda um pormenor que apanha muita gente desprevenida. Uma consulta SQL sem <code>ORDER BY</code> não promete ordem nenhuma. Os resultados podem vir pela ordem de inserção hoje e por outra amanhã, depois de uma atualização ou de uma reorganização interna. Quem depende de uma ordem que nunca pediu está a depender da sorte.</p>
+<h2>Onde a lei falha</h2>
+<p>A ordem tem dois inimigos.</p>
+<p>O primeiro é a prioridade. A fila por ordem de chegada é justa até chegar alguém a sangrar. Por isso as urgências não atendem por ordem de chegada, e ainda bem. A ordem é a regra por omissão; não é a regra suprema.</p>
+<p>O segundo é o excesso. Uma organização que regula a cor dos clipes e o lado da secretária onde fica o agrafador não está a criar ordem; está a criar ruído. A ordem boa é invisível. A má sente-se a cada passo.</p>
+<p>O teste é simples: se uma regra de ordem obriga as pessoas a pensar nela todos os dias, provavelmente está mal desenhada. As boas convenções, como circular pela direita, funcionam precisamente porque já ninguém pensa nelas.</p>
+<p><em>Série «As 12 Leis», n.º 1 de 12.</em></p>
+<footer class="post-info">
+        <abbr class="published" title="2026-12-27T18:00:00+00:00">
+                Publicado: 27 December 2026
+        </abbr>
+
+        <!--                 <address class="vcard author">
+                        Por:                                 <a class="url fn" href="https://pintasart.github.io/author/pintasart.html">Pintasart</a>
+                </address>
+        -->
+        <!-- <p>Em: <a href="https://pintasart.github.io/generic/">Generic</a>.</p>  -->
+<p>tags: <a href="https://pintasart.github.io/tag/tecnologia/">Tecnologia</a> <a href="https://pintasart.github.io/tag/sociedade/">Sociedade</a> </p>        
+</footer><!-- /.post-info -->      </div><!-- /.entry-content -->
+
+    </article>
+  </section>
+
+        </body>
+</html>
