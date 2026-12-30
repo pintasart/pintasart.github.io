@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt">
+        <head>
+                        <meta charset="utf-8" />
+                        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                        <meta name="generator" content="Pelican" />
+                        <title>Ninguém lê o que nós queríamos dizer</title>
+                        <link rel="icon" href="https://pintasart.github.io/favicon.ico" />
+                        <link rel="stylesheet" href="https://pintasart.github.io/theme/css/main.css" />
+  
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://pintasart.github.io/generic/2026/12/29/ninguem-le-o-que-nos-queriamos-dizer/" />
+  <meta property="og:title" content="Ninguém lê o que nós queríamos dizer" />
+    <meta property="og:description" content="A ambiguidade é invisível para quem a escreve. Só aparece do outro lado, quando já é tarde e normalmente com outra pessoa a pagar a fatura." />
+    <meta property="og:image" content="https://pintasart.github.io/images/pintasart.png" />
+
+    <meta name="description" content="A ambiguidade é invisível para quem a escreve. Só aparece do outro lado, quando já é tarde e normalmente com outra pessoa a pagar a fatura." />
+        </head>
+
+        <body id="index" class="home">
+                <header id="banner" class="body">
+                        <h1><a href="https://pintasart.github.io/">Pintasart</a></h1>
+                        <nav><ul>
+                                        <li><a href="/">Blog</a></li>
+                                        <li><a href="/sobremim/">Sobre mim</a></li>
+                                        <li><a href="/projetos/">Projetos</a></li>
+                                        <li><a href="/contactos/">Contactos</a></li>
+                        </ul></nav>
+                </header><!-- /#banner -->
+  <section id="content" class="body">
+    <article>
+      <header>
+        <h1 class="entry-title">
+          <a href="https://pintasart.github.io/generic/2026/12/29/ninguem-le-o-que-nos-queriamos-dizer/" rel="bookmark"
+             title="Link para Ninguém lê o que nós queríamos dizer">Ninguém lê o que nós queríamos dizer</a></h1>
+      </header>
+
+      <div class="entry-content">
+        <p>"Entrega à meia-noite de sexta." Para quem escreve, parece claríssimo. Para quem lê, pode ser a meia-noite que abre a sexta-feira (a passagem de quinta para sexta) ou a que a fecha (a passagem de sexta para sábado). A diferença é de 24 horas.</p>
+<p>Quem escreveu sabia exatamente o que queria dizer. Esse é precisamente o problema.</p>
+<h2>A lei</h2>
+<p><strong>Clareza: o que se comunica ou decide, só pode ser entendido de uma maneira.</strong></p>
+<p>Não basta ser compreensível. Tem de ser impossível de compreender mal.</p>
+<h2>A maldição de saber</h2>
+<p>Em 1990, numa tese de doutoramento em Stanford, Elizabeth Newton pediu a um grupo de pessoas que tamborilasse na mesa o ritmo de canções muito conhecidas e a outro grupo que adivinhasse que canções eram. Antes de começar, quem tamborilava achava que os ouvintes iam acertar em cerca de metade. Acertaram em 3 de 120 canções. Cerca de 2,5 %.</p>
+<p>Quem tamborilava ouvia a música na cabeça. Quem ouvia só ouvia pancadas na mesa.</p>
+<p>É isto que acontece com cada instrução, e-mail ou procedimento. Quem escreve tem o contexto todo e lê o texto com ele. Quem recebe só tem as pancadas. Chama-se "maldição do conhecimento" e não se cura com boa vontade. Cura-se com método.</p>
+<h2>Onde aparece</h2>
+<p>A aviação percebeu isto cedo. Num posto rádio com ruído, "B" e "P" confundem-se, e uma letra errada num indicativo pode mandar um avião para a pista errada. Daí o alfabeto de soletração adotado pela organização internacional da aviação civil (ICAO) em 1956 (a versão final de um trabalho iniciado em 1951): Alfa, Bravo, Charlie. Não é pedantismo; é eliminar à partida uma confusão previsível.</p>
+<p>No dia a dia, as versões caseiras são estas:</p>
+<ul>
+<li><strong>Datas por extenso ou no formato ano-mês-dia.</strong> "03/04" é 3 de abril em Lisboa e 4 de março em Nova Iorque. "2027-04-03" só tem uma leitura.</li>
+<li><strong>Números em vez de aproximações.</strong> "Umas 20 caixas" dá direito a 18 ou a 23. "20 caixas" dá direito a 20.</li>
+<li><strong>Repetir para confirmar.</strong> "Então são 40 caixas, quinta-feira, no armazém de Alverca, certo?" Parece redundante até ao dia em que alguém responde "não, 14".</li>
+</ul>
+<h2>O RGPD também quer isto</h2>
+<p>A proteção de dados tem uma obrigação de clareza escrita na lei. O artigo 12.º do RGPD exige que a informação aos titulares seja dada "de forma concisa, transparente, inteligível e de fácil acesso", em linguagem clara e simples.</p>
+<p>É uma exigência curiosa, porque obriga a fazer o contrário do que muitas políticas de privacidade fazem: dez páginas de texto jurídico que ninguém lê, escritas para proteger quem as redige e não para informar quem as recebe. Uma política de privacidade ilegível não é só má comunicação. Pode ser incumprimento.</p>
+<h2>E na máquina</h2>
+<p>Os computadores não toleram ambiguidade nenhuma, o que os torna ótimos professores de clareza.</p>
+<p>No PostGIS, a extensão geográfica do PostgreSQL, uma coordenada é só um par de números. <code>POINT(-9.14 38.72)</code> pode ser Lisboa em graus de longitude e latitude, ou um ponto qualquer noutro sistema de coordenadas onde aqueles números significam outra coisa. O que dá sentido aos números é o SRID, o identificador do sistema de referência. Se ninguém o declarar, o PostGIS regista-o como 0, que significa "desconhecido".</p>
+<p>E não há magia para corrigir isto depois. A função <code>ST_SetSRID</code> limita-se a pôr uma etiqueta na geometria; não converte coordenadas. Se a etiqueta estiver errada, os pontos ficam no sítio errado com toda a confiança do mundo. Quando se tenta comparar geometrias com SRID diferentes, o PostGIS recusa a operação com um erro. É grosseiro, mas é honesto: prefere parar a adivinhar.</p>
+<p>Era bom que mais pessoas funcionassem assim.</p>
+<h2>Onde a lei falha</h2>
+<p>A clareza tem um custo: tempo. Escrever claro demora mais do que escrever depressa. E a clareza total pode tornar-se excessiva, com mensagens tão completas que ninguém as lê até ao fim.</p>
+<p>O equilíbrio está em ser claro naquilo que pode correr mal. Uma data, um valor, um prazo, um local, um "sim" ou um "não". O resto pode ter a ambiguidade simpática da conversa normal.</p>
+<p>Uma regra prática: antes de enviar, ler a mensagem como se fosse um desconhecido com pressa. Se houver uma frase que se possa ler de duas maneiras, alguém a vai ler da maneira errada.</p>
+<p><em>Série «As 12 Leis», n.º 2 de 12.</em></p>
+<footer class="post-info">
+        <abbr class="published" title="2026-12-29T18:00:00+00:00">
+                Publicado: 29 December 2026
+        </abbr>
+
+        <!--                 <address class="vcard author">
+                        Por:                                 <a class="url fn" href="https://pintasart.github.io/author/pintasart.html">Pintasart</a>
+                </address>
+        -->
+        <!-- <p>Em: <a href="https://pintasart.github.io/generic/">Generic</a>.</p>  -->
+<p>tags: <a href="https://pintasart.github.io/tag/tecnologia/">Tecnologia</a> <a href="https://pintasart.github.io/tag/sociedade/">Sociedade</a> </p>        
+</footer><!-- /.post-info -->      </div><!-- /.entry-content -->
+
+    </article>
+  </section>
+
+        </body>
+</html>
